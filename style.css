@@ -1,0 +1,138 @@
+@import url("https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Courier+Prime:wght@400;700&display=swap");
+
+:root {
+    --olive: #3f4a1c;
+    --olive-dark: #343e16;
+    --paper: #fffdf4;
+    --tomato: #d13a1f;
+    --mustard: #f4b400;
+    --ink: #201c10;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 5rem max(1rem, calc(50% - 16rem)) 3rem;
+    background: repeating-linear-gradient(90deg, var(--olive) 0 40px, var(--olive-dark) 40px 80px);
+    color: var(--ink);
+    font-family: "Courier Prime", monospace;
+}
+
+/* Striped shop awning */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 58px;
+    z-index: 5;
+    background: radial-gradient(circle at 30px 28px, var(--tomato) 30px, transparent 31px) 0 0 / 120px 58px,
+                radial-gradient(circle at 30px 28px, var(--paper) 30px, transparent 31px) 60px 0 / 120px 58px,
+                linear-gradient(90deg, var(--tomato) 50%, var(--paper) 50%) 0 0 / 120px 28px repeat-x;
+    background-repeat: repeat-x;
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,.35));
+}
+
+h1:first-of-type {
+    align-self: center;
+    margin-bottom: 1.5rem;
+    padding: .6rem 1.4rem;
+    background: var(--mustard);
+    border: 3px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    rotate: -2deg;
+    font: 400 clamp(1.6rem, 7vw, 2.8rem) "Alfa Slab One", serif;
+    text-align: center;
+}
+
+#remain { color: var(--paper); text-align: center; font-size: 1.1rem; margin-bottom: 1rem; }
+#remain:empty { display: none; }
+
+input[type="text"], #addBtn {
+    width: 100%;
+    padding: .9rem 1rem;
+    border: 3px solid var(--ink);
+    font: 700 1rem "Courier Prime", monospace;
+    box-shadow: 5px 5px 0 var(--ink);
+}
+input[type="text"] { background: var(--paper); color: var(--ink); }
+input::placeholder { color: #6d6750; }
+#searchInput { margin-bottom: 1.2rem; border-radius: 50px; }
+
+#wrong { min-height: 2rem; padding-top: .4rem; color: var(--mustard); font-weight: 700; }
+
+#addBtn {
+    background: var(--tomato);
+    color: var(--paper);
+    font: 400 1.2rem "Alfa Slab One", serif;
+    cursor: pointer;
+    transition: translate .1s, box-shadow .1s;
+}
+#addBtn:hover { translate: -2px -2px; box-shadow: 7px 7px 0 var(--ink); }
+#addBtn:active { translate: 5px 5px; box-shadow: 0 0 0 var(--ink); }
+
+input:focus-visible, button:focus-visible { outline: 3px solid var(--mustard); outline-offset: 4px; }
+
+/* Receipt with torn edges */
+#shoppingList {
+    list-style: none;
+    margin-top: 2rem;
+    padding: 1.5rem 1.2rem;
+    background: var(--paper);
+    --tear: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 20px 51% repeat-x,
+            conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 20px 51% repeat-x;
+    -webkit-mask: var(--tear);
+    mask: var(--tear);
+}
+#shoppingList:empty::after { content: "No items to show"; display: block; text-align: center; }
+
+li {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    padding: .8rem 0;
+    border-bottom: 2px dashed #bdb59a;
+    font-size: 1.1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    animation: print .35s ease-out;
+}
+li:last-child { border-bottom: 0; }
+@keyframes print { from { opacity: 0; translate: 0 -12px; } }
+
+li input {
+    order: -1;
+    appearance: none;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--ink);
+    border-radius: 50%;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+}
+li input:checked { background: var(--olive); rotate: -10deg; }
+li input:checked::after { content: "✓"; color: var(--paper); }
+
+li:has(input:checked) { color: #7a745f; text-decoration: line-through 3px var(--tomato); }
+
+li button {
+    margin-left: auto;
+    padding: .4rem .7rem;
+    background: transparent;
+    color: var(--tomato);
+    border: 2px solid var(--tomato);
+    font: 700 .85rem "Courier Prime", monospace;
+    cursor: pointer;
+}
+li button:hover { background: var(--tomato); color: var(--paper); rotate: 3deg; }
+
+@media (prefers-reduced-motion: reduce) {
+    li { animation: none; }
+    #addBtn { transition: none; }
+}
